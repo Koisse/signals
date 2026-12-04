@@ -1,0 +1,35 @@
+project:
+  name: "Экологический мониторинг шума города"
+  sample_rate: 16000
+  duration_sec: 30
+  calibration_offset_db: 94.0  # Базовая калибровочная привязка уровня SPL (дБ)
+
+filters:
+  wind_highpass_hz: 40.0       # ФВЧ Баттерворта 4-го порядка для подавления ветра
+  mains_notch_hz: 50.0         # Режекторный фильтр сетевой наводки 50 Гц
+  mains_notch_q: 30.0
+  a_weighting: true            # A-взвешивание по IEC 61672-1 (дБА)
+
+sanpin:                        # Нормативы СанПиН 1.2.3685-21 (дБА)
+  residential_day_dba: 55.0
+  residential_night_dba: 45.0
+  highway_day_dba: 65.0
+  highway_night_dba: 55.0
+  park_day_dba: 50.0
+  park_night_dba: 40.0
+  school_day_dba: 55.0
+  school_night_dba: 45.0
+  construction_day_dba: 55.0
+  construction_night_dba: 45.0
+  industrial_day_dba: 65.0
+  industrial_night_dba: 55.0
+  day_start_hour: 7
+  night_start_hour: 23
+
+kalman:
+  process_noise_q: 0.35        # Шум процесса (скорость изменения шума)
+  measurement_noise_r: 9.0     # Дисперсия шума измерений (выбросы ветра/одиночных авто)
+
+spatial:
+  grid_resolution: 80          # Разрешение сетки интерполяции IDW (80x80)
+  idw_power: 2.0               # Степень в методе обратно взвешенных расстояний
